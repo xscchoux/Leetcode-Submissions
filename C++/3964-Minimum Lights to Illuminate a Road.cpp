@@ -41,3 +41,37 @@ public:
         return res;
     }
 };
+
+
+
+// difference array
+class Solution {
+public:
+    int minLights(vector<int>& lights) {
+        int N = lights.size();
+
+        vector<int> diff(N+1, 0);
+
+        for (int i=0; i<N; i++) {
+            if (lights[i] > 0) {
+                diff[max(0, i-lights[i])]++;
+                diff[min(N, i+lights[i]+1)]--;
+            }
+        }
+
+        diff[N]++;
+        
+        int len = 0, res = 0, running = 0;
+        for (int i=0; i<=N; i++) {
+            running += diff[i];
+            if (running > 0) {
+                res += (len+2)/3;
+                len = 0;
+            } else {
+                len++;
+            }
+        }
+
+        return res;
+    }
+};
